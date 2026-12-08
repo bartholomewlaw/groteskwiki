@@ -58,6 +58,39 @@
                 <!-- Средняя колонка: сборка -->
                 <div class="artifact-column build-col">
                     <h3>Ваша сборка</h3>
+                    <div class="outlined-box auto-panel">
+                        <div class="auto-title">Подбор под слоты</div>
+                        <div class="auto-row">
+                            <label>Слотов <input type="number" id="auto-slots" class="input-calc auto-num" value="10" min="1" max="60"></label>
+                            <label>Режим <select id="auto-mode" class="select-calc">
+                                <option value="min">Минимум минусов</option>
+                                <option value="rand">Случайная рабочая</option>
+                            </select></label>
+                            <label>Упор <select id="auto-focus" class="select-calc">
+                                <option value="all">Всё понемногу</option>
+                                <option value="protect">Защита и уклонение</option>
+                                <option value="survive">Здоровье и кровь</option>
+                                <option value="stamina">Выносливость и прыжок</option>
+                                <option value="food">Еда и вода</option>
+                                <option value="rad">Вывод радиации</option>
+                            </select></label>
+                        </div>
+                        <div class="auto-row">
+                            <span>Тиры</span>
+                            <label class="auto-chk"><input type="checkbox" id="auto-t1" checked>1</label>
+                            <label class="auto-chk"><input type="checkbox" id="auto-t2" checked>2</label>
+                            <label class="auto-chk"><input type="checkbox" id="auto-t3" checked>3</label>
+                            <label class="auto-chk"><input type="checkbox" id="auto-t4" checked>4</label>
+                            <label>Одинаковых не больше <input type="number" id="auto-max" class="input-calc auto-num" value="3" min="1" max="60"></label>
+                        </div>
+                        <div class="auto-row">
+                            <button id="auto-run" class="btn-calc btn-primary" disabled>Подобрать</button>
+                            <button id="auto-more" class="btn-calc" disabled>Ещё вариант</button>
+                        </div>
+                        <div id="auto-note" class="auto-note"></div>
+                        <div class="auto-hint">Рабочая сборка: радиация не копится, здоровье и кровь не уходят, температура от −20 до +40. Минусы считаются по сумме всей сборки. Плюсы нового артефакта первые 15 минут работают вполсилы. Защита не выше 95%, уклонение не выше 15%.</div>
+                    </div>
+
                     <p id="artifact-count-display">Артефактов в сборке: 0</p>
                     
                     <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap: wrap;align-items:center;flex-direction: row;align-content: center;justify-content: space-between;">
@@ -115,5 +148,6 @@
     <!-- Основные js -->
     <script src="js/artifact_calc_dnd.js"></script>
     <script src="js/artifact_calc_kit.js"></script>
+    <script src="js/artifact_calc_auto.js"></script>
 </body>
 </html>

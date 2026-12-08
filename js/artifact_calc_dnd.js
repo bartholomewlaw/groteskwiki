@@ -24,6 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let buildList = [];
     let currentLoadedBuildName = null;
     const STORAGE_KEY = 'grotesk_artifact_builds_dnd';
+    const LINKS_KEY = 'grotesk_artifact_builds_links';
+    const LINKS_MAX = 15;
+    const START_CODE = new URLSearchParams(window.location.hash.slice(1)).get('b') || new URLSearchParams(window.location.search).get('b');
+    let hashReady = false;
 
     // ---------- Глобальные переменные для фильтров ----------
     let activeFilterMode = 'category';
@@ -41,14 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Формат: [[artifactIndex, tier, copies], ...]
     const ARTIFACT_INDEX = {}; // Заполняется при загрузке art.json
 
-    function buildToCompact(buildList) {
-        return buildList.map(item => {
-            const idx = ARTIFACT_INDEX[item.id] ?? ARTIFACT_INDEX[item.name];
-            if (idx === undefined) return null;
-            return [idx, item.tier, item.copies];
-        }).filter(i => i !== null);
-    }
-
     function compactToBuild(compact) {
         return compact.map(([idx, tier, copies]) => {
             const art = allArtifacts[idx];
@@ -63,25 +59,57 @@ document.addEventListener('DOMContentLoaded', () => {
         }).filter(i => i !== null);
     }
 
+    function b64url(binary) {
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function unb64url(s) {
+        let base64 = s.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        return atob(base64);
+    }
+
     function encodeBuild(buildList) {
-        const compact = buildToCompact(buildList);
-        const json = JSON.stringify(compact);
-        
-        // Сжатие gzip через pako
+        const json = JSON.stringify(buildList.map(i => [i.name, i.tier, i.copies]));
         if (typeof pako !== 'undefined') {
             const compressed = pako.deflate(json, { level: 9 });
             let binary = '';
-            for (let i = 0; i < compressed.length; i++) {
-                binary += String.fromCharCode(compressed[i]);
-            }
-            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            for (let i = 0; i < compressed.length; i++) binary += String.fromCharCode(compressed[i]);
+            return 'z.' + b64url(binary);
         }
-        // Фоллбэк без сжатия
-        return btoa(unescape(encodeURIComponent(json)))
-            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return 'j.' + b64url(unescape(encodeURIComponent(json)));
+    }
+
+    function namedToBuild(arr) {
+        if (!Array.isArray(arr)) return [];
+        return arr.map(e => {
+            if (!Array.isArray(e)) return null;
+            const art = allArtifacts.find(a => a.name === String(e[0]));
+            if (!art) return null;
+            const tier = Math.min(art.tiers.length, Math.max(1, parseInt(e[1]) || 1));
+            const copies = Math.max(1, Math.min(200, parseInt(e[2]) || 1));
+            return { id: art.id, name: art.name, tier, copies, img: art.tiers[tier - 1]?.img || '' };
+        }).filter(Boolean);
     }
 
     function decodeBuild(b64) {
+        if (b64.startsWith('z.') || b64.startsWith('j.')) {
+            try {
+                const binary = unb64url(b64.slice(2));
+                let json;
+                if (b64[0] === 'z') {
+                    const bytes = new Uint8Array(binary.length);
+                    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                    json = pako.inflate(bytes, { to: 'string' });
+                } else {
+                    json = decodeURIComponent(escape(binary));
+                }
+                return namedToBuild(JSON.parse(json));
+            } catch (e) {
+                console.warn('Decode error:', e);
+                return [];
+            }
+        }
         try {
             let base64 = b64.replace(/-/g, '+').replace(/_/g, '/');
             while (base64.length % 4) base64 += '=';
@@ -285,9 +313,16 @@ document.addEventListener('DOMContentLoaded', () => {
             extractStats();
             renderFilters();
             renderPalette(allArtifacts);
-            updateStats();
             updateBuildsDropdown();
             tryLoadFromUrl();
+            hashReady = true;
+            updateStats();
+            window.ArtCalc = {
+                artifacts: () => allArtifacts,
+                build: () => buildList.map(i => ({ ...i })),
+                setBuild: list => { buildList = list.map(i => ({ ...i })); renderBuild(); updateStats(); setCurrentLoadedBuild(null); }
+            };
+            document.dispatchEvent(new CustomEvent('artcalc:ready'));
         })
         .catch(err => {
             console.error('Ошибка загрузки art.json:', err);
@@ -435,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'защита от аномалий': '🛡🌀', 'защита от пуль': '🛡🔫', 'защита от ударов': '🛡👊',
             'здоровье': '💊❤️', 'кровь': '💊🩸', 'лечение переломов': '💊🦴', 'лечение порезов': '💊🩹',
             'накопление радиации': '🔺☢️', 'стойкость': '🧱', 'температура': '🌡️',
-            'шанс на порез': '⚠️🩹', 'шанс перелома': '⚠️🦴'
+            'шанс на порез': '⚠️🩹', 'шанс перелома': '⚠️🦴', 'уклонение': '💨', 'аура лечения': '💞'
         };
 
         const resetBtn = document.createElement('button');
@@ -552,6 +587,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const STAT_CAPS = { 'Защита от ударов': 95, 'Защита от пуль': 95, 'Защита от аномалий': 95, 'Уклонение': 15 };
+
     function updateStats() {
         if (!statsPanel) return;
         let radGood = 0, radBad = 0, cutGood = 0, cutBad = 0, fracGood = 0, fracBad = 0;
@@ -589,9 +626,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const groups = {
             'Радиация': ['Вывод радиации', 'Накопление радиации'],
-            'Защита': ['Защита от ударов', 'Защита от пуль', 'Защита от аномалий', 'Стойкость'],
+            'Защита': ['Защита от ударов', 'Защита от пуль', 'Защита от аномалий', 'Стойкость', 'Уклонение'],
             'Еда и Вода': ['Еда', 'Вода'],
-            'Лечение и Травмы': ['Лечение порезов', 'Шанс пореза', 'Лечение переломов', 'Шанс перелома', 'Кровь', 'Здоровье'],
+            'Лечение и Травмы': ['Лечение порезов', 'Шанс пореза', 'Лечение переломов', 'Шанс перелома', 'Кровь', 'Здоровье', 'Аура лечения'],
             'Параметры': ['Выносливость', 'Высота прыжка', 'Температура']
         };
 
@@ -627,7 +664,9 @@ document.addEventListener('DOMContentLoaded', () => {
             grouped[name].sort((a, b) => a.key.localeCompare(b.key)).forEach(({ key, value }) => {
                 const row = document.createElement('div');
                 row.className = ('stat-row ' + getColorClass(key, value)).trim();
-                row.innerHTML = `<span>${key}</span><span>${value > 0 ? '+' : ''}${parseFloat(value.toFixed(2))}</span>`;
+                const cap = STAT_CAPS[key];
+                const capNote = cap !== undefined && value > cap ? ` (работает ${cap})` : '';
+                row.innerHTML = `<span>${key}</span><span>${value > 0 ? '+' : ''}${parseFloat(value.toFixed(2))}${capNote}</span>`;
                 groupDiv.appendChild(row);
             });
             statsPanel.appendChild(groupDiv);
@@ -645,22 +684,63 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             statsPanel.appendChild(groupDiv);
         }
+        syncHash();
+    }
+
+    function syncHash() {
+        if (!hashReady) return;
+        const base = window.location.pathname;
+        const url = buildList.length ? base + '#b=' + encodeBuild(buildList) : base;
+        if (url !== window.location.pathname + window.location.search + window.location.hash) history.replaceState(null, '', url);
+    }
+
+    function buildSummary(list) {
+        const total = list.reduce((a, b) => a + b.copies, 0);
+        const top = list.slice().sort((a, b) => b.copies - a.copies).slice(0, 3)
+            .map(i => i.name + ' T' + i.tier + (i.copies > 1 ? ' ×' + i.copies : '')).join(', ');
+        return total + ' шт: ' + top + (list.length > 3 ? '…' : '');
     }
 
     function getSavedBuilds() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } }
     function saveBuilds(builds) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(builds)); updateBuildsDropdown(); } catch { showModal('Ошибка', 'Не удалось сохранить.', [{ label: 'OK' }]); } }
+    function getLinkBuilds() { try { const v = JSON.parse(localStorage.getItem(LINKS_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } }
+    function saveLinkBuilds(list) { try { localStorage.setItem(LINKS_KEY, JSON.stringify(list.slice(0, LINKS_MAX))); } catch { } updateBuildsDropdown(); }
+
+    function rememberLinkBuild(code, list) {
+        const links = getLinkBuilds().filter(l => l.code !== code);
+        const d = new Date();
+        const when = String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        links.unshift({ code, name: when + ' · ' + buildSummary(list) });
+        saveLinkBuilds(links);
+    }
 
     function updateBuildsDropdown() {
         if (!selectBuilds) return;
         const builds = getSavedBuilds();
+        const links = getLinkBuilds();
         selectBuilds.innerHTML = '<option value="">Загрузить сборку...</option>';
-        Object.keys(builds).sort().forEach(name => {
-            const opt = document.createElement('option'); opt.value = name; opt.textContent = name; selectBuilds.appendChild(opt);
-        });
-        if (currentLoadedBuildName && !builds[currentLoadedBuildName]) setCurrentLoadedBuild(null);
+        const mine = Object.keys(builds).sort();
+        if (mine.length) {
+            const g = document.createElement('optgroup'); g.label = 'Мои сборки';
+            mine.forEach(name => { const opt = document.createElement('option'); opt.value = 'my:' + name; opt.textContent = name; g.appendChild(opt); });
+            selectBuilds.appendChild(g);
+        }
+        if (links.length) {
+            const g = document.createElement('optgroup'); g.label = 'Открытые по ссылке';
+            links.forEach(l => { const opt = document.createElement('option'); opt.value = 'link:' + l.code; opt.textContent = l.name; g.appendChild(opt); });
+            selectBuilds.appendChild(g);
+        }
+        if (currentLoadedBuildName && !buildExists(currentLoadedBuildName)) setCurrentLoadedBuild(null);
+        else if (selectBuilds) selectBuilds.value = currentLoadedBuildName || '';
     }
 
-    function setCurrentLoadedBuild(name) { currentLoadedBuildName = name; if (selectBuilds) selectBuilds.value = name || ''; if (deleteBuildBtn) deleteBuildBtn.disabled = !name; }
+    function buildExists(key) {
+        if (key.startsWith('my:')) return !!getSavedBuilds()[key.slice(3)];
+        if (key.startsWith('link:')) return getLinkBuilds().some(l => l.code === key.slice(5));
+        return false;
+    }
+
+    function setCurrentLoadedBuild(key) { currentLoadedBuildName = key; if (selectBuilds) selectBuilds.value = key || ''; if (deleteBuildBtn) deleteBuildBtn.disabled = !key; }
 
     const saveBtn = document.getElementById('save-build');
     if (saveBtn) saveBtn.onclick = () => {
@@ -670,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const name = document.getElementById('save-build-name').value.trim();
                 if (!name) return showModal('Ошибка', 'Введите название.', [{ label: 'OK' }]);
                 const builds = getSavedBuilds(); builds[name] = JSON.parse(JSON.stringify(buildList));
-                saveBuilds(builds); setCurrentLoadedBuild(name);
+                saveBuilds(builds); setCurrentLoadedBuild('my:' + name);
                 showModal('Успех', 'Сборка сохранена.', [{ label: 'OK' }]);
             }}
         ]);
@@ -678,86 +758,89 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (selectBuilds) selectBuilds.onchange = () => {
-        const name = selectBuilds.value; if (!name) return;
-        const builds = getSavedBuilds();
-        if (builds[name]) { buildList = JSON.parse(JSON.stringify(builds[name])); renderBuild(); updateStats(); setCurrentLoadedBuild(name); scrollToBuildBottom(); }
+        const key = selectBuilds.value; if (!key) return;
+        let list = [];
+        if (key.startsWith('my:')) list = getSavedBuilds()[key.slice(3)] || [];
+        else if (key.startsWith('link:')) list = decodeBuild(key.slice(5));
+        if (!list.length) return;
+        buildList = JSON.parse(JSON.stringify(list)); renderBuild(); updateStats(); setCurrentLoadedBuild(key); scrollToBuildBottom();
     };
 
     if (deleteBuildBtn) deleteBuildBtn.onclick = () => {
-        if (!currentLoadedBuildName) return;
-        showModal('Удалить сборку?', 'Удалить "' + currentLoadedBuildName + '"?', [
+        const key = currentLoadedBuildName;
+        if (!key) return;
+        const title = selectBuilds && selectBuilds.selectedOptions[0] ? selectBuilds.selectedOptions[0].textContent : key;
+        showModal('Удалить сборку?', 'Удалить «' + title + '» из списка?', [
             { label: 'Отмена' }, { label: 'Удалить', danger: true, action: () => {
-                const builds = getSavedBuilds(); delete builds[currentLoadedBuildName];
-                saveBuilds(builds); setCurrentLoadedBuild(null);
-                showModal('Готово', 'Сборка удалена.', [{ label: 'OK' }]);
+                if (key.startsWith('my:')) { const builds = getSavedBuilds(); delete builds[key.slice(3)]; saveBuilds(builds); }
+                else if (key.startsWith('link:')) saveLinkBuilds(getLinkBuilds().filter(l => l.code !== key.slice(5)));
+                setCurrentLoadedBuild(null);
+                showModal('Готово', 'Сборка удалена из списка.', [{ label: 'OK' }]);
             }}
         ]);
     };
 
-    function loadBuildFromUrlField() {
-        const url = loadFromUrlInput ? loadFromUrlInput.value.trim() : '';
-        if (!url) return;
-        try {
-            let b64 = url.includes('?b=') ? new URLSearchParams(url.split('?')[1]).get('b') : url;
-            if (!b64) throw new Error('Нет параметра ?b=');
-            let base64 = b64.replace(/-/g, '+').replace(/_/g, '/');
-            while (base64.length % 4) base64 += '=';
-            let normalized = decodeBuild(b64);
+    function codeFromText(text) {
+        const t = text.trim();
+        const hashPart = t.includes('#') ? t.slice(t.indexOf('#') + 1) : '';
+        const fromHash = hashPart ? new URLSearchParams(hashPart).get('b') : null;
+        if (fromHash) return fromHash;
+        if (t.includes('?')) {
+            const q = t.slice(t.indexOf('?') + 1).split('#')[0];
+            const fromQuery = new URLSearchParams(q).get('b');
+            if (fromQuery) return fromQuery;
+        }
+        return t.includes('/') || t.includes(' ') ? '' : t;
+    }
 
-            // Если не распарсилось — пробуем старый формат для обратной совместимости
-            if (normalized.length === 0 && buildList.length === 0) {
-                try {
-                    let base64 = b64.replace(/-/g, '+').replace(/_/g, '/');
-                    while (base64.length % 4) base64 += '=';
-                    const rawJson = decodeURIComponent(escape(atob(base64)));
-                    normalized = normalizeSharedBuild(rawJson);
-                } catch (e) {
-                    console.warn('Fallback decode error:', e);
-                }
+    function decodeAny(code) {
+        let normalized = decodeBuild(code);
+        if (normalized.length === 0 && !code.startsWith('z.') && !code.startsWith('j.')) {
+            try {
+                normalized = normalizeSharedBuild(decodeURIComponent(escape(unb64url(code))));
+            } catch (e) {
+                console.warn('Fallback decode error:', e);
             }
-			
-            if (normalized.length > 0) {
-                buildList = normalized; renderBuild(); updateStats(); setCurrentLoadedBuild(null);
-                if (loadFromUrlInput) loadFromUrlInput.value = ''; scrollToBuildBottom();
-                showModal('Успех', 'Сборка загружена (формат адаптирован).', [{ label: 'OK' }]);
-            } else { showModal('Ошибка', 'Не удалось распознать данные сборки.', [{ label: 'OK' }]); }
-        } catch (e) { console.error(e); showModal('Ошибка', 'Некорректная ссылка.', [{ label: 'OK' }]); }
+        }
+        return normalized;
+    }
+
+    function applyLinkBuild(code) {
+        const list = decodeAny(code);
+        if (!list.length) return false;
+        buildList = list;
+        renderBuild(); updateStats();
+        const canon = encodeBuild(buildList);
+        rememberLinkBuild(canon, buildList);
+        setCurrentLoadedBuild('link:' + canon);
+        scrollToBuildBottom();
+        return true;
+    }
+
+    function loadBuildFromUrlField() {
+        const text = loadFromUrlInput ? loadFromUrlInput.value : '';
+        if (!text.trim()) return;
+        const code = codeFromText(text);
+        if (code && applyLinkBuild(code)) {
+            if (loadFromUrlInput) loadFromUrlInput.value = '';
+            showModal('Успех', 'Сборка загружена и добавлена в список «Открытые по ссылке».', [{ label: 'OK' }]);
+        } else {
+            showModal('Ошибка', 'Не удалось распознать ссылку на сборку.', [{ label: 'OK' }]);
+        }
     }
     if (loadUrlBtn) loadUrlBtn.onclick = loadBuildFromUrlField;
     if (loadFromUrlInput) loadFromUrlInput.addEventListener('keypress', e => { if (e.key === 'Enter') loadBuildFromUrlField(); });
 
     function tryLoadFromUrl() {
-        const b64 = new URLSearchParams(window.location.search).get('b');
-        if (!b64) return;
-        
-        try {
-            // Пробуем новый формат (сжатый)
-            let normalized = decodeBuild(b64);
-            
-            // Если не распарсилось — пробуем старый формат для обратной совместимости
-            if (normalized.length === 0) {
-                try {
-                    let base64 = b64.replace(/-/g, '+').replace(/_/g, '/');
-                    while (base64.length % 4) base64 += '=';
-                    const rawJson = decodeURIComponent(escape(atob(base64)));
-                    normalized = normalizeSharedBuild(rawJson);
-                } catch (e) {
-                    console.warn('Fallback decode error:', e);
-                }
-            }
-            
-            if (normalized.length > 0) {
-                buildList = normalized;
-                renderBuild();
-                updateStats();
-                setCurrentLoadedBuild(null);
-                history.replaceState(null, '', window.location.pathname);
-                scrollToBuildBottom();
-            }
-        } catch (e) {
-            console.warn('Ошибка автозагрузки из URL:', e);
-        }
+        if (!START_CODE) return;
+        if (!applyLinkBuild(START_CODE)) console.warn('Ссылка на сборку не распознана');
     }
+
+    window.addEventListener('hashchange', () => {
+        const code = new URLSearchParams(window.location.hash.slice(1)).get('b');
+        if (!code || (buildList.length && code === encodeBuild(buildList))) return;
+        applyLinkBuild(code);
+    });
 
     const clearBtn = document.getElementById('clear-build');
     if (clearBtn) clearBtn.onclick = () => {
@@ -770,8 +853,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const shareBtn = document.getElementById('share-build');
     if (shareBtn) shareBtn.onclick = () => {
         if (!buildList.length) return showModal('Внимание', 'Сборка пуста.', [{ label: 'OK' }]);
-        let b64 = encodeBuild(buildList);
-        const url = window.location.origin + window.location.pathname + '?b=' + b64;
+        const url = window.location.origin + window.location.pathname + '#b=' + encodeBuild(buildList);
         showModal('Ссылка на сборку', '<input type="text" id="share-url" value="' + url + '" readonly>', [
             { label: 'Закрыть' }, { label: 'Копировать', action: async () => {
                 try { await navigator.clipboard.writeText(url); showModal('Готово', 'Скопировано.', [{ label: 'OK' }]); }

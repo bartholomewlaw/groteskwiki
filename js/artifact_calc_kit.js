@@ -94,6 +94,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("artcalc:rad", e => { artRad = Number(e.detail) || 0; render(); });
   [kitSel, insSel, zoneSel].forEach(s => s.addEventListener("change", render));
+  kitSel.addEventListener("change", () => {
+    if (!kitSel.value) return;
+    const [ki, vi] = kitSel.value.split(":").map(Number);
+    const n = Number(kits[ki]?.variants[vi]?.stats?.["Слоты артефактов"]) || 0;
+    document.dispatchEvent(new CustomEvent("artcalc:kit", { detail: n }));
+  });
 
   Promise.all([
     fetch("data/gear/Kits.json", { cache: "no-cache" }).then(r => r.json()),

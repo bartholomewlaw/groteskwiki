@@ -677,3 +677,18 @@ html, body {
 .kit-panel { display: grid; gap: 8px; margin-bottom: 14px; }
 .kit-field { display: grid; gap: 4px; font-size: 0.85rem; }
 .kit-field select { width: 100%; }
+
+/* ---------- Подбор под слоты ---------- */
+.auto-panel { margin-bottom: 12px; padding: 10px 12px; }
+.auto-title { color: #4ecca3; font-size: 0.95rem; margin-bottom: 8px; }
+.auto-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; color: #c8c8d0; }
+.auto-row label { display: inline-flex; align-items: center; gap: 6px; }
+.auto-num { width: 64px; }
+.auto-chk input { margin: 0 2px 0 0; accent-color: #4ecca3; }
+.auto-note:empty { display: none; }
+.auto-note { margin: 4px 0 8px; font-size: 0.85rem; }
+.auto-verdict { padding: 6px 8px; border-left: 3px solid; border-radius: 2px; margin-bottom: 4px; }
+.auto-verdict.ok { border-color: #4ecca3; background: rgba(78, 204, 163, 0.1); color: #bfeedd; }
+.auto-verdict.bad { border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1); color: #ffc9c9; }
+.auto-minus { color: #d0d0d5; }
+.auto-hint { color: #8a8a95; font-size: 0.78rem; margin-top: 4px; line-height: 1.35; }
