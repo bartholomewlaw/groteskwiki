@@ -671,6 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
     window.ArtCalcResolve = resolve;
+    window.ArtCalcConfig = () => CFG;
 
     function fmt(x) { const v = Math.round(x * 10) / 10; return Math.abs(v) >= 1 || v === 0 ? String(v) : String(Math.round(x * 100) / 100); }
 
