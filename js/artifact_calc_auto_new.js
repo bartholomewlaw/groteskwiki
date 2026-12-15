@@ -14,10 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const note = el("auto-note");
   if (!slotsIn || !runBtn) return;
 
-  const KEYS = ["rad", "hp", "blood", "shock", "food", "water", "temp", "stam", "jump", "melee", "bullet", "anom", "cut", "frac", "cough", "dodge", "aura", "repair"];
+  const KEYS = ["rad", "hp", "blood", "shock", "food", "water", "temp", "stam", "jump", "melee", "bullet", "anom", "cut", "frac", "cough", "dodge", "aura", "repair", "cutheal", "fracheal"];
   const IX = {};
   KEYS.forEach((k, i) => IX[k] = i);
-  const SCALE = { rad: 10, hp: 3, blood: 100, shock: 50, food: 0.4, water: 0.4, temp: 30, stam: 0.4, jump: 3, melee: 5, bullet: 5, anom: 5, cut: 0.2, frac: 0.5, cough: 0.2, dodge: 3, aura: 2, repair: 0.5 };
+  const SCALE = { rad: 10, hp: 3, blood: 100, shock: 50, food: 0.4, water: 0.4, temp: 30, stam: 0.4, jump: 3, melee: 5, bullet: 5, anom: 5, cut: 2, frac: 2, cough: 2, dodge: 3, aura: 2, repair: 0.5, cutheal: 0.5, fracheal: 0.5 };
   let CAP = { melee: 95, bullet: 95, anom: 95, dodge: 25 };
   const TEMP_MIN = -20, TEMP_MAX = 40;
   const LOWER_BAD = ["hp", "blood", "shock", "food", "water", "stam", "jump", "melee", "bullet", "anom"];
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const FOCUS = {
     all: {},
     protect: { melee: 3, bullet: 3, anom: 3, dodge: 3 },
-    survive: { hp: 3, blood: 3, shock: 2, aura: 2, cut: 2, frac: 2, repair: 2 },
+    survive: { hp: 3, blood: 3, shock: 2, aura: 2, cutheal: 2, fracheal: 2, repair: 2 },
     stamina: { stam: 3, jump: 3 },
     food: { food: 3, water: 3 },
     rad: { rad: 3 }
@@ -105,8 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
     T[IX.rad] = S[FI.Radiation]; T[IX.hp] = S[FI.Health]; T[IX.blood] = S[FI.Blood]; T[IX.shock] = S[FI.Shock];
     T[IX.food] = S[FI.Food]; T[IX.water] = S[FI.Water]; T[IX.temp] = S[FI.Temperature]; T[IX.stam] = S[FI.Stamina];
     T[IX.jump] = S[FI.JumpMod]; T[IX.melee] = S[FI.ProtectMelee] * 100; T[IX.bullet] = S[FI.ProtectProjectives] * 100;
-    T[IX.anom] = S[FI.ProtectAnomaly] * 100; T[IX.cut] = S[FI.BleedingChance] - S[FI.RemoveBleedingChance];
-    T[IX.frac] = S[FI.LegBrakeChance] - S[FI.LegHealChance]; T[IX.cough] = S[FI.CoughtChance];
+    T[IX.anom] = S[FI.ProtectAnomaly] * 100; T[IX.cut] = S[FI.BleedingChance] * 100; T[IX.cutheal] = S[FI.RemoveBleedingChance];
+    T[IX.frac] = S[FI.LegBrakeChance] * 100; T[IX.fracheal] = S[FI.LegHealChance]; T[IX.cough] = S[FI.CoughtChance] * 100;
     T[IX.dodge] = S[FI.DodgeChance] * 100; T[IX.aura] = S[FI.AuraHealth]; T[IX.repair] = S[FI.Repair] * 100;
     return T;
   }
@@ -128,6 +128,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (T[IX.rad] > 0.001) h += T[IX.rad] / SCALE.rad;
     if (T[IX.hp] < -0.001) h += -T[IX.hp] / SCALE.hp;
     if (T[IX.blood] < -0.001) h += -T[IX.blood] / SCALE.blood;
+    if (T[IX.cut] > 0.001) h += T[IX.cut];
+    if (T[IX.frac] > 0.001) h += T[IX.frac];
+    if (T[IX.cough] > 0.001) h += T[IX.cough];
     const t = T[IX.temp];
     if (t > TEMP_MAX) h += (t - TEMP_MAX) / SCALE.temp;
     if (t < TEMP_MIN) h += (TEMP_MIN - t) / SCALE.temp;
@@ -142,10 +145,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (CAP[k] !== undefined) x = Math.min(x, CAP[k]);
       b += W[k] * sat(x / SCALE[k]);
     });
-    ["rad", "cut", "frac"].forEach(k => {
-      const x = -T[IX[k]];
-      if (x > 0) b += W[k] * (k === "rad" ? 1 : 0.5) * sat(x / SCALE[k]);
-    });
+    const xr = -T[IX.rad];
+    if (xr > 0) b += W.rad * sat(xr / SCALE.rad);
+    ["cutheal", "fracheal"].forEach(k => { const x = T[IX[k]]; if (x > 0) b += W[k] * 0.5 * sat(x / SCALE[k]); });
     return b;
   }
 
@@ -281,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["hp", "blood", "shock", "food", "water", "stam", "jump", "melee", "bullet", "anom"].forEach(k => {
       if (T[IX[k]] < -0.001) out.push(LABEL[k] + " −" + fmt(T[IX[k]]));
     });
-    ["cut", "frac", "cough"].forEach(k => { if (T[IX[k]] > 0.001) out.push(LABEL[k] + " +" + fmt(T[IX[k]])); });
+    ["cut", "frac", "cough"].forEach(k => { if (T[IX[k]] > 0.001) out.push(LABEL[k] + " +" + fmt(T[IX[k]]) + "%"); });
     return out;
   }
 
@@ -289,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const minus = minusList(res.st.T);
     const works = res.hv === 0;
     let html = '<div class="auto-verdict ' + (works ? "ok" : "bad") + '">' + (works
-      ? "Сборка рабочая: радиация не копится, здоровье и кровь не уходят, температура в норме."
+      ? "Сборка рабочая: радиация не копится, здоровье и кровь не уходят, порезов, переломов и кашля нет, температура в норме."
       : "Рабочую сборку из выбранных тиров собрать не удалось, это лучшее, что нашлось.") + "</div>";
     html += '<div class="auto-minus">' + (minus.length ? "Минусы в сумме: " + minus.join(", ") : "Минусов в сумме нет.") + "</div>";
     if (res.st.maxCopies > s.maxCopies) html += '<div class="auto-hint">Повторов пришлось разрешить до ' + res.st.maxCopies + ": разных артефактов меньше, чем слотов.</div>";
