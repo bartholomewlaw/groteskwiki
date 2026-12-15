@@ -1,0 +1,2014 @@
+{
+ "cfg": {
+  "TickTimer": 30.0,
+  "AuraRadius": 20.0,
+  "DodgeCap": 0.25,
+  "AuraBloodMul": 20.0,
+  "RepairEvery": 60.0,
+  "DupFactor": 0.6,
+  "StabilizeCap": 0.6,
+  "AmplifyCap": 0.4,
+  "FocusAmpCap": 0.6
+ },
+ "arts": [
+  {
+   "Имя": "Ангел",
+   "Варианты": [
+    {
+     "Имя": "Ангел",
+     "Тир": 1,
+     "images": [
+      "images/artefact/angel.png"
+     ],
+     "Health": -1.0,
+     "Blood": -100.0,
+     "Food": 0.17,
+     "Water": 0.17,
+     "Radiation": 10.0,
+     "ProtectMelee": 0.01,
+     "ProtectAnomaly": 0.01,
+     "ProtectProjectives": 0.01
+    },
+    {
+     "Имя": "Ангел",
+     "Тир": 2,
+     "images": [
+      "images/artefact/angel.png"
+     ],
+     "Health": -0.7,
+     "Blood": -80.0,
+     "Food": 0.25,
+     "Water": 0.25,
+     "Radiation": 8.5,
+     "ProtectMelee": 0.015,
+     "ProtectAnomaly": 0.015,
+     "ProtectProjectives": 0.015
+    },
+    {
+     "Имя": "Ангел",
+     "Тир": 3,
+     "images": [
+      "images/artefact/angel.png"
+     ],
+     "Health": -0.5,
+     "Blood": -50.0,
+     "Food": 0.45,
+     "Water": 0.45,
+     "Radiation": 5.0,
+     "ProtectMelee": 0.02,
+     "ProtectAnomaly": 0.02,
+     "ProtectProjectives": 0.02
+    },
+    {
+     "Имя": "Ангел",
+     "Тир": 4,
+     "images": [
+      "images/artefact/angel.png"
+     ],
+     "Health": -0.2,
+     "Blood": -20.0,
+     "Food": 0.9,
+     "Water": 0.9,
+     "Radiation": 2.5,
+     "ProtectMelee": 0.05,
+     "ProtectAnomaly": 0.05,
+     "ProtectProjectives": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Батарейка",
+   "Варианты": [
+    {
+     "Имя": "Батарейка",
+     "Тир": 1,
+     "images": [
+      "images/artefact/batar.png"
+     ],
+     "Shock": -50.0,
+     "Temperature": -50.0,
+     "Radiation": 5.0,
+     "Stamina": 0.3,
+     "ProtectAnomaly": -0.02
+    },
+    {
+     "Имя": "Батарейка",
+     "Тир": 2,
+     "images": [
+      "images/artefact/batar.png"
+     ],
+     "Shock": -30.0,
+     "Temperature": -50.0,
+     "Radiation": 4.5,
+     "Stamina": 0.45,
+     "ProtectAnomaly": -0.02
+    },
+    {
+     "Имя": "Батарейка",
+     "Тир": 3,
+     "images": [
+      "images/artefact/batar.png"
+     ],
+     "Shock": -15.0,
+     "Temperature": -50.0,
+     "Radiation": 4.0,
+     "Stamina": 0.6,
+     "ProtectAnomaly": -0.02
+    },
+    {
+     "Имя": "Батарейка",
+     "Тир": 4,
+     "images": [
+      "images/artefact/batar.png"
+     ],
+     "Shock": -5.0,
+     "Temperature": -70.0,
+     "Radiation": 2.0,
+     "Stamina": 1.0,
+     "ProtectAnomaly": -0.02
+    }
+   ]
+  },
+  {
+   "Имя": "Вспышка",
+   "Варианты": [
+    {
+     "Имя": "Вспышка",
+     "Тир": 1,
+     "images": [
+      "images/artefact/vspiska.png"
+     ],
+     "Shock": -36.0,
+     "Radiation": 4.0,
+     "Stamina": 0.25
+    },
+    {
+     "Имя": "Вспышка",
+     "Тир": 2,
+     "images": [
+      "images/artefact/vspiska.png"
+     ],
+     "Shock": -25.0,
+     "Radiation": 3.5,
+     "Stamina": 0.35
+    },
+    {
+     "Имя": "Вспышка",
+     "Тир": 3,
+     "images": [
+      "images/artefact/vspiska.png"
+     ],
+     "Shock": -15.0,
+     "Radiation": 3.0,
+     "Stamina": 0.45
+    },
+    {
+     "Имя": "Вспышка",
+     "Тир": 4,
+     "images": [
+      "images/artefact/vspiska.png"
+     ],
+     "Shock": -9.0,
+     "Temperature": -50.0,
+     "Radiation": 1.5,
+     "Stamina": 0.9
+    }
+   ]
+  },
+  {
+   "Имя": "Выверт",
+   "Варианты": [
+    {
+     "Имя": "Выверт",
+     "Тир": 1,
+     "images": [
+      "images/artefact/vivert.png"
+     ],
+     "Food": -0.1,
+     "Radiation": -5.6,
+     "Stamina": -0.1,
+     "JumpMod": 1.0
+    },
+    {
+     "Имя": "Выверт",
+     "Тир": 2,
+     "images": [
+      "images/artefact/vivert.png"
+     ],
+     "Food": -0.075,
+     "Radiation": -6.5,
+     "Stamina": -0.1,
+     "JumpMod": 1.5
+    },
+    {
+     "Имя": "Выверт",
+     "Тир": 3,
+     "images": [
+      "images/artefact/vivert.png"
+     ],
+     "Food": -0.05,
+     "Radiation": -7.5,
+     "Stamina": -0.1,
+     "JumpMod": 2.0
+    },
+    {
+     "Имя": "Выверт",
+     "Тир": 4,
+     "images": [
+      "images/artefact/vivert.png"
+     ],
+     "Food": -0.025,
+     "Radiation": -15.0,
+     "ProtectProjectives": -0.02,
+     "JumpMod": 4.0
+    }
+   ]
+  },
+  {
+   "Имя": "Генератор",
+   "Варианты": [
+    {
+     "Имя": "Генератор",
+     "Тир": 1,
+     "images": [
+      "images/artefact/generator.png"
+     ],
+     "Shock": -10.0,
+     "Radiation": 2.0,
+     "Stamina": 0.15,
+     "ProtectAnomaly": -0.01,
+     "Amplify": 0.05
+    },
+    {
+     "Имя": "Генератор",
+     "Тир": 2,
+     "images": [
+      "images/artefact/generator.png"
+     ],
+     "Shock": -10.0,
+     "Radiation": 2.0,
+     "Stamina": 0.25,
+     "ProtectAnomaly": -0.015,
+     "Amplify": 0.1
+    },
+    {
+     "Имя": "Генератор",
+     "Тир": 3,
+     "images": [
+      "images/artefact/generator.png"
+     ],
+     "Shock": -10.0,
+     "Radiation": 2.0,
+     "Stamina": 0.3,
+     "ProtectAnomaly": -0.02,
+     "Amplify": 0.15
+    },
+    {
+     "Имя": "Генератор",
+     "Тир": 4,
+     "images": [
+      "images/artefact/generator.png"
+     ],
+     "Shock": -5.0,
+     "Temperature": -40.0,
+     "Radiation": 1.0,
+     "Stamina": 0.6,
+     "ProtectAnomaly": -0.02,
+     "Amplify": 0.25
+    }
+   ]
+  },
+  {
+   "Имя": "Гимлет",
+   "Варианты": [
+    {
+     "Имя": "Гимлет",
+     "Тир": 1,
+     "images": [
+      "images/artefact/gimlet.png"
+     ],
+     "Health": -2.5,
+     "Blood": -150.0,
+     "Radiation": 3.0,
+     "JumpMod": 2.0
+    },
+    {
+     "Имя": "Гимлет",
+     "Тир": 2,
+     "images": [
+      "images/artefact/gimlet.png"
+     ],
+     "Health": -2.0,
+     "Blood": -100.0,
+     "Radiation": 3.0,
+     "JumpMod": 3.0
+    },
+    {
+     "Имя": "Гимлет",
+     "Тир": 3,
+     "images": [
+      "images/artefact/gimlet.png"
+     ],
+     "Health": -1.0,
+     "Blood": -50.0,
+     "Radiation": 3.0,
+     "JumpMod": 4.5
+    },
+    {
+     "Имя": "Гимлет",
+     "Тир": 4,
+     "images": [
+      "images/artefact/gimlet.png"
+     ],
+     "Health": -0.5,
+     "Blood": -20.0,
+     "Radiation": 1.5,
+     "ProtectMelee": 0.04,
+     "ProtectProjectives": -0.01,
+     "JumpMod": 8.0
+    }
+   ]
+  },
+  {
+   "Имя": "Глаз",
+   "Варианты": [
+    {
+     "Имя": "Глаз",
+     "Тир": 1,
+     "images": [
+      "images/artefact/glas.png"
+     ],
+     "Health": -1.5,
+     "BleedingChance": 0.2,
+     "Radiation": 2.0,
+     "ProtectMelee": 0.01,
+     "ProtectProjectives": 0.01,
+     "Amplify": 0.05
+    },
+    {
+     "Имя": "Глаз",
+     "Тир": 2,
+     "images": [
+      "images/artefact/glas.png"
+     ],
+     "Health": -1.0,
+     "BleedingChance": 0.15,
+     "Radiation": 3.0,
+     "ProtectMelee": 0.015,
+     "ProtectProjectives": 0.015,
+     "Amplify": 0.1
+    },
+    {
+     "Имя": "Глаз",
+     "Тир": 3,
+     "images": [
+      "images/artefact/glas.png"
+     ],
+     "Health": -0.7,
+     "BleedingChance": 0.05,
+     "Radiation": 3.5,
+     "ProtectMelee": 0.02,
+     "ProtectProjectives": 0.02,
+     "Amplify": 0.15
+    },
+    {
+     "Имя": "Глаз",
+     "Тир": 4,
+     "images": [
+      "images/artefact/glas.png"
+     ],
+     "Health": -0.4,
+     "BleedingChance": 0.02,
+     "Radiation": 2.5,
+     "ProtectMelee": 0.04,
+     "ProtectProjectives": 0.04,
+     "Amplify": 0.25
+    }
+   ]
+  },
+  {
+   "Имя": "Грави",
+   "Варианты": [
+    {
+     "Имя": "Грави",
+     "Тир": 1,
+     "images": [
+      "images/artefact/gravi.png"
+     ],
+     "Shock": -10.0,
+     "LegBrakeChance": 0.1,
+     "Radiation": 4.0,
+     "Stamina": 0.1,
+     "JumpMod": 2.0,
+     "DodgeChance": 0.02
+    },
+    {
+     "Имя": "Грави",
+     "Тир": 2,
+     "images": [
+      "images/artefact/gravi.png"
+     ],
+     "LegBrakeChance": 0.1,
+     "Radiation": 4.0,
+     "Stamina": 0.15,
+     "JumpMod": 3.0,
+     "DodgeChance": 0.03
+    },
+    {
+     "Имя": "Грави",
+     "Тир": 3,
+     "images": [
+      "images/artefact/gravi.png"
+     ],
+     "LegBrakeChance": 0.1,
+     "Radiation": 4.0,
+     "Stamina": 0.25,
+     "JumpMod": 4.0,
+     "DodgeChance": 0.04
+    },
+    {
+     "Имя": "Грави",
+     "Тир": 4,
+     "images": [
+      "images/artefact/gravi.png"
+     ],
+     "Temperature": 30.0,
+     "LegBrakeChance": 0.1,
+     "Radiation": 2.0,
+     "Stamina": 0.4,
+     "ProtectProjectives": -0.02,
+     "JumpMod": 6.0,
+     "DodgeChance": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Душа",
+   "Варианты": [
+    {
+     "Имя": "Душа",
+     "Тир": 1,
+     "images": [
+      "images/artefact/dusha.png"
+     ],
+     "Health": 2.0,
+     "Food": -0.175,
+     "Radiation": 3.0,
+     "Stamina": -0.15,
+     "ProtectProjectives": 0.01,
+     "AuraHealth": 1.0
+    },
+    {
+     "Имя": "Душа",
+     "Тир": 2,
+     "images": [
+      "images/artefact/dusha.png"
+     ],
+     "Health": 2.5,
+     "Food": -0.15,
+     "Radiation": 3.0,
+     "Stamina": -0.1,
+     "ProtectProjectives": 0.02,
+     "AuraHealth": 2.0
+    },
+    {
+     "Имя": "Душа",
+     "Тир": 3,
+     "images": [
+      "images/artefact/dusha.png"
+     ],
+     "Health": 3.3,
+     "Food": -0.15,
+     "Radiation": 3.0,
+     "Stamina": -0.05,
+     "ProtectProjectives": 0.03,
+     "AuraHealth": 3.0
+    },
+    {
+     "Имя": "Душа",
+     "Тир": 4,
+     "images": [
+      "images/artefact/dusha.png"
+     ],
+     "Health": 4.2,
+     "Food": -0.125,
+     "Radiation": 1.5,
+     "ProtectProjectives": 0.06,
+     "AuraHealth": 5.0
+    }
+   ]
+  },
+  {
+   "Имя": "Золотая рыбка",
+   "Варианты": [
+    {
+     "Имя": "Золотая рыбка",
+     "Тир": 1,
+     "images": [
+      "images/artefact/goldfish.png"
+     ],
+     "Health": 1.0,
+     "Blood": 100.0,
+     "Food": 0.1,
+     "Water": 0.1,
+     "Radiation": 20.0,
+     "ProtectMelee": -0.03,
+     "ProtectAnomaly": -0.03,
+     "ProtectProjectives": -0.03,
+     "JumpMod": -2.0,
+     "AmpLife": 0.1
+    },
+    {
+     "Имя": "Золотая рыбка",
+     "Тир": 2,
+     "images": [
+      "images/artefact/goldfish.png"
+     ],
+     "Health": 1.5,
+     "Blood": 120.0,
+     "Food": 0.15,
+     "Water": 0.15,
+     "Radiation": 15.0,
+     "ProtectMelee": -0.07,
+     "ProtectAnomaly": -0.07,
+     "ProtectProjectives": -0.07,
+     "JumpMod": -1.8,
+     "AmpLife": 0.2
+    },
+    {
+     "Имя": "Золотая рыбка",
+     "Тир": 3,
+     "images": [
+      "images/artefact/goldfish.png"
+     ],
+     "Health": 2.0,
+     "Blood": 150.0,
+     "Food": 0.25,
+     "Water": 0.25,
+     "Radiation": 12.0,
+     "ProtectMelee": -0.1,
+     "ProtectAnomaly": -0.1,
+     "ProtectProjectives": -0.1,
+     "JumpMod": -1.5,
+     "AmpLife": 0.3
+    },
+    {
+     "Имя": "Золотая рыбка",
+     "Тир": 4,
+     "images": [
+      "images/artefact/goldfish.png"
+     ],
+     "Health": 4.0,
+     "Blood": 300.0,
+     "Food": 0.5,
+     "Water": 0.5,
+     "Radiation": 8.0,
+     "ProtectMelee": -0.12,
+     "ProtectAnomaly": -0.12,
+     "ProtectProjectives": -0.12,
+     "JumpMod": -1.0,
+     "AmpLife": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Изолятор",
+   "Варианты": [
+    {
+     "Имя": "Изолятор",
+     "Тир": 1,
+     "images": [
+      "images/artefact/izolator.png"
+     ],
+     "Shock": -70.0,
+     "Radiation": 3.0,
+     "ProtectAnomaly": 0.03
+    },
+    {
+     "Имя": "Изолятор",
+     "Тир": 2,
+     "images": [
+      "images/artefact/izolator.png"
+     ],
+     "Shock": -50.0,
+     "Radiation": 3.0,
+     "ProtectAnomaly": 0.04
+    },
+    {
+     "Имя": "Изолятор",
+     "Тир": 3,
+     "images": [
+      "images/artefact/izolator.png"
+     ],
+     "Shock": -30.0,
+     "Radiation": 3.0,
+     "ProtectAnomaly": 0.07
+    },
+    {
+     "Имя": "Изолятор",
+     "Тир": 4,
+     "images": [
+      "images/artefact/izolator.png"
+     ],
+     "Shock": -15.0,
+     "Radiation": 1.5,
+     "ProtectAnomaly": 0.15
+    }
+   ]
+  },
+  {
+   "Имя": "Каменный цветок",
+   "Варианты": [
+    {
+     "Имя": "Каменный цветок",
+     "Тир": 1,
+     "images": [
+      "images/artefact/stoun.png"
+     ],
+     "Food": -0.25,
+     "Water": -0.25,
+     "LegHealChance": 0.35,
+     "Radiation": 4.0,
+     "AuraHealth": 1.0
+    },
+    {
+     "Имя": "Каменный цветок",
+     "Тир": 2,
+     "images": [
+      "images/artefact/stoun.png"
+     ],
+     "Food": -0.2,
+     "Water": -0.2,
+     "LegHealChance": 0.45,
+     "Radiation": 4.0,
+     "AuraHealth": 2.0
+    },
+    {
+     "Имя": "Каменный цветок",
+     "Тир": 3,
+     "images": [
+      "images/artefact/stoun.png"
+     ],
+     "Food": -0.15,
+     "Water": -0.15,
+     "LegHealChance": 0.6,
+     "Radiation": 4.0,
+     "AuraHealth": 3.0
+    },
+    {
+     "Имя": "Каменный цветок",
+     "Тир": 4,
+     "images": [
+      "images/artefact/stoun.png"
+     ],
+     "Shock": 20.0,
+     "Food": -0.125,
+     "Water": -0.125,
+     "LegHealChance": 1.0,
+     "Radiation": 2.5,
+     "AuraHealth": 5.0
+    }
+   ]
+  },
+  {
+   "Имя": "Колобок",
+   "Варианты": [
+    {
+     "Имя": "Колобок",
+     "Тир": 1,
+     "images": [
+      "images/artefact/kolobok.png"
+     ],
+     "Health": 2.0,
+     "Blood": -100.0,
+     "Temperature": 54.0,
+     "BleedingChance": 0.05,
+     "Radiation": 2.0,
+     "Stamina": 0.1,
+     "AmpLife": 0.1
+    },
+    {
+     "Имя": "Колобок",
+     "Тир": 2,
+     "images": [
+      "images/artefact/kolobok.png"
+     ],
+     "Health": 3.0,
+     "Blood": -80.0,
+     "BleedingChance": 0.05,
+     "Radiation": 2.0,
+     "Stamina": 0.15,
+     "AmpLife": 0.2
+    },
+    {
+     "Имя": "Колобок",
+     "Тир": 3,
+     "images": [
+      "images/artefact/kolobok.png"
+     ],
+     "Health": 4.0,
+     "Blood": -60.0,
+     "BleedingChance": 0.05,
+     "Radiation": 2.0,
+     "Stamina": 0.2,
+     "AmpLife": 0.3
+    },
+    {
+     "Имя": "Колобок",
+     "Тир": 4,
+     "images": [
+      "images/artefact/kolobok.png"
+     ],
+     "Health": 6.0,
+     "Blood": -40.0,
+     "Food": 0.15,
+     "Water": 0.15,
+     "BleedingChance": 0.04,
+     "Radiation": 1.0,
+     "Stamina": 0.4,
+     "AmpLife": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Компас",
+   "Варианты": [
+    {
+     "Имя": "Компас",
+     "Тир": 1,
+     "images": [
+      "images/artefact/kompas.png"
+     ],
+     "Health": -1.0,
+     "Temperature": 60.0,
+     "Radiation": 4.0,
+     "ProtectAnomaly": 0.03,
+     "Stabilize": 0.1
+    },
+    {
+     "Имя": "Компас",
+     "Тир": 2,
+     "images": [
+      "images/artefact/kompas.png"
+     ],
+     "Health": -0.6,
+     "Temperature": 50.0,
+     "Radiation": 4.0,
+     "ProtectAnomaly": 0.04,
+     "Stabilize": 0.2
+    },
+    {
+     "Имя": "Компас",
+     "Тир": 3,
+     "images": [
+      "images/artefact/kompas.png"
+     ],
+     "Health": -0.4,
+     "Temperature": 40.0,
+     "Radiation": 3.5,
+     "ProtectAnomaly": 0.05,
+     "Stabilize": 0.3
+    },
+    {
+     "Имя": "Компас",
+     "Тир": 4,
+     "images": [
+      "images/artefact/kompas.png"
+     ],
+     "Health": -0.2,
+     "Shock": -15.0,
+     "Food": 0.15,
+     "Water": 0.15,
+     "Temperature": 30.0,
+     "Radiation": 4.5,
+     "ProtectAnomaly": 0.1,
+     "Stabilize": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Кристалл",
+   "Варианты": [
+    {
+     "Имя": "Кристалл",
+     "Тир": 1,
+     "images": [
+      "images/artefact/kristall.png"
+     ],
+     "Temperature": 50.0,
+     "Radiation": -9.0,
+     "ProtectMelee": -0.02,
+     "ProtectAnomaly": -0.02,
+     "ProtectProjectives": -0.02
+    },
+    {
+     "Имя": "Кристалл",
+     "Тир": 2,
+     "images": [
+      "images/artefact/kristall.png"
+     ],
+     "Temperature": 50.0,
+     "Radiation": -10.0,
+     "ProtectMelee": -0.02,
+     "ProtectAnomaly": -0.02,
+     "ProtectProjectives": -0.02
+    },
+    {
+     "Имя": "Кристалл",
+     "Тир": 3,
+     "images": [
+      "images/artefact/kristall.png"
+     ],
+     "Temperature": 50.0,
+     "Radiation": -13.0,
+     "ProtectMelee": -0.01,
+     "ProtectAnomaly": -0.01,
+     "ProtectProjectives": -0.01
+    },
+    {
+     "Имя": "Кристалл",
+     "Тир": 4,
+     "images": [
+      "images/artefact/kristall.png"
+     ],
+     "Temperature": 40.0,
+     "Radiation": -25.0,
+     "ProtectMelee": -0.01,
+     "ProtectAnomaly": -0.01,
+     "ProtectProjectives": -0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Кровь камня",
+   "Варианты": [
+    {
+     "Имя": "Кровь камня",
+     "Тир": 1,
+     "images": [
+      "images/artefact/blood.png"
+     ],
+     "Blood": 120.0,
+     "Water": -0.1,
+     "Radiation": 3.5,
+     "ProtectMelee": -0.02,
+     "Stabilize": 0.1
+    },
+    {
+     "Имя": "Кровь камня",
+     "Тир": 2,
+     "images": [
+      "images/artefact/blood.png"
+     ],
+     "Blood": 150.0,
+     "Water": -0.125,
+     "Radiation": 3.5,
+     "ProtectMelee": -0.02,
+     "Stabilize": 0.2
+    },
+    {
+     "Имя": "Кровь камня",
+     "Тир": 3,
+     "images": [
+      "images/artefact/blood.png"
+     ],
+     "Blood": 170.0,
+     "Water": -0.125,
+     "Radiation": 2.5,
+     "ProtectMelee": -0.03,
+     "Stabilize": 0.3
+    },
+    {
+     "Имя": "Кровь камня",
+     "Тир": 4,
+     "images": [
+      "images/artefact/blood.png"
+     ],
+     "Blood": 250.0,
+     "Water": -0.2,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.02,
+     "Stabilize": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Летучая мышь",
+   "Варианты": [
+    {
+     "Имя": "Летучая мышь",
+     "Тир": 1,
+     "images": [
+      "images/artefact/mish.png"
+     ],
+     "Shock": -40.0,
+     "RemoveBleedingChance": 0.2,
+     "Radiation": 5.0,
+     "Stamina": -0.2,
+     "JumpMod": 2.0,
+     "DodgeChance": 0.02
+    },
+    {
+     "Имя": "Летучая мышь",
+     "Тир": 2,
+     "images": [
+      "images/artefact/mish.png"
+     ],
+     "RemoveBleedingChance": 0.3,
+     "Radiation": 5.0,
+     "Stamina": -0.15,
+     "JumpMod": 2.5,
+     "DodgeChance": 0.03
+    },
+    {
+     "Имя": "Летучая мышь",
+     "Тир": 3,
+     "images": [
+      "images/artefact/mish.png"
+     ],
+     "RemoveBleedingChance": 0.45,
+     "Radiation": 5.0,
+     "Stamina": -0.1,
+     "JumpMod": 3.0,
+     "DodgeChance": 0.04
+    },
+    {
+     "Имя": "Летучая мышь",
+     "Тир": 4,
+     "images": [
+      "images/artefact/mish.png"
+     ],
+     "RemoveBleedingChance": 0.8,
+     "Radiation": 3.0,
+     "Stamina": -0.05,
+     "ProtectProjectives": -0.01,
+     "JumpMod": 5.0,
+     "DodgeChance": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Ломоть мяса",
+   "Варианты": [
+    {
+     "Имя": "Ломоть мяса",
+     "Тир": 1,
+     "images": [
+      "images/artefact/lomot.png"
+     ],
+     "Health": 2.0,
+     "Food": -0.1,
+     "Radiation": 3.0,
+     "Stamina": -0.15,
+     "Repair": 0.0015
+    },
+    {
+     "Имя": "Ломоть мяса",
+     "Тир": 2,
+     "images": [
+      "images/artefact/lomot.png"
+     ],
+     "Health": 3.0,
+     "Food": -0.15,
+     "Radiation": 3.5,
+     "Stamina": -0.15,
+     "Repair": 0.0035
+    },
+    {
+     "Имя": "Ломоть мяса",
+     "Тир": 3,
+     "images": [
+      "images/artefact/lomot.png"
+     ],
+     "Health": 4.0,
+     "Food": -0.2,
+     "Radiation": 3.0,
+     "Stamina": -0.15,
+     "Repair": 0.006
+    },
+    {
+     "Имя": "Ломоть мяса",
+     "Тир": 4,
+     "images": [
+      "images/artefact/lomot.png"
+     ],
+     "Health": 6.0,
+     "Food": 0.25,
+     "Water": -0.25,
+     "Radiation": 2.0,
+     "Stamina": -0.1,
+     "ProtectProjectives": -0.01,
+     "Repair": 0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Лунный свет",
+   "Варианты": [
+    {
+     "Имя": "Лунный свет",
+     "Тир": 1,
+     "images": [
+      "images/artefact/svet.png"
+     ],
+     "Blood": 140.0,
+     "Water": -1.0,
+     "RemoveBleedingChance": 0.02,
+     "Radiation": 5.0,
+     "ProtectMelee": -0.01
+    },
+    {
+     "Имя": "Лунный свет",
+     "Тир": 2,
+     "images": [
+      "images/artefact/svet.png"
+     ],
+     "Blood": 165.0,
+     "Water": -0.8,
+     "RemoveBleedingChance": 0.4,
+     "Radiation": 4.0,
+     "ProtectMelee": -0.015
+    },
+    {
+     "Имя": "Лунный свет",
+     "Тир": 3,
+     "images": [
+      "images/artefact/svet.png"
+     ],
+     "Blood": 200.0,
+     "Water": -0.7,
+     "RemoveBleedingChance": 0.5,
+     "Radiation": 3.0,
+     "ProtectMelee": -0.02
+    },
+    {
+     "Имя": "Лунный свет",
+     "Тир": 4,
+     "images": [
+      "images/artefact/svet.png"
+     ],
+     "Blood": 300.0,
+     "Water": -0.35,
+     "RemoveBleedingChance": 0.8,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Мамины бусы",
+   "Варианты": [
+    {
+     "Имя": "Мамины бусы",
+     "Тир": 1,
+     "images": [
+      "images/artefact/busa.png"
+     ],
+     "Blood": 100.0,
+     "Water": -0.08,
+     "Radiation": 2.0,
+     "Stamina": -0.1,
+     "Stabilize": 0.1
+    },
+    {
+     "Имя": "Мамины бусы",
+     "Тир": 2,
+     "images": [
+      "images/artefact/busa.png"
+     ],
+     "Blood": 115.0,
+     "Water": -0.05,
+     "Radiation": 2.0,
+     "Stamina": -0.15,
+     "Stabilize": 0.2
+    },
+    {
+     "Имя": "Мамины бусы",
+     "Тир": 3,
+     "images": [
+      "images/artefact/busa.png"
+     ],
+     "Blood": 125.0,
+     "Water": -0.05,
+     "Radiation": 2.0,
+     "Stamina": -0.15,
+     "Stabilize": 0.3
+    },
+    {
+     "Имя": "Мамины бусы",
+     "Тир": 4,
+     "images": [
+      "images/artefact/busa.png"
+     ],
+     "Blood": 180.0,
+     "Water": -0.175,
+     "Radiation": 1.5,
+     "Stamina": -0.1,
+     "Stabilize": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Маяк",
+   "Варианты": [
+    {
+     "Имя": "Маяк",
+     "Тир": 1,
+     "images": [
+      "images/artefact/maiak.png"
+     ],
+     "Health": -2.3,
+     "Food": 0.15,
+     "Radiation": 3.5,
+     "ProtectMelee": 0.04
+    },
+    {
+     "Имя": "Маяк",
+     "Тир": 2,
+     "images": [
+      "images/artefact/maiak.png"
+     ],
+     "Health": -2.0,
+     "Food": 0.25,
+     "Radiation": 3.5,
+     "ProtectMelee": 0.03
+    },
+    {
+     "Имя": "Маяк",
+     "Тир": 3,
+     "images": [
+      "images/artefact/maiak.png"
+     ],
+     "Health": -1.0,
+     "Food": 0.4,
+     "Radiation": 3.0,
+     "ProtectMelee": 0.05
+    },
+    {
+     "Имя": "Маяк",
+     "Тир": 4,
+     "images": [
+      "images/artefact/maiak.png"
+     ],
+     "Health": -0.5,
+     "Food": 0.8,
+     "Water": -0.2,
+     "Radiation": 2.0,
+     "ProtectMelee": 0.1
+    }
+   ]
+  },
+  {
+   "Имя": "Медальон",
+   "Варианты": [
+    {
+     "Имя": "Медальон",
+     "Тир": 1,
+     "images": [
+      "images/artefact/medalion.png"
+     ],
+     "Health": 2.2,
+     "Food": -0.2,
+     "Radiation": 6.0,
+     "ProtectAnomaly": -0.03,
+     "JumpMod": -1.0,
+     "AuraHealth": 1.0
+    },
+    {
+     "Имя": "Медальон",
+     "Тир": 2,
+     "images": [
+      "images/artefact/medalion.png"
+     ],
+     "Health": 2.8,
+     "Food": -0.2,
+     "Radiation": 6.0,
+     "ProtectAnomaly": -0.01,
+     "JumpMod": -1.5,
+     "AuraHealth": 2.0
+    },
+    {
+     "Имя": "Медальон",
+     "Тир": 3,
+     "images": [
+      "images/artefact/medalion.png"
+     ],
+     "Health": 3.5,
+     "Food": -0.25,
+     "Radiation": 5.0,
+     "ProtectAnomaly": -0.02,
+     "JumpMod": -1.0,
+     "AuraHealth": 3.0
+    },
+    {
+     "Имя": "Медальон",
+     "Тир": 4,
+     "images": [
+      "images/artefact/medalion.png"
+     ],
+     "Health": 5.0,
+     "Food": -0.15,
+     "RemoveBleedingChance": 0.2,
+     "Radiation": 3.0,
+     "ProtectAnomaly": -0.04,
+     "AuraHealth": 5.0
+    }
+   ]
+  },
+  {
+   "Имя": "Медуза",
+   "Варианты": [
+    {
+     "Имя": "Медуза",
+     "Тир": 1,
+     "images": [
+      "images/artefact/medusa.png"
+     ],
+     "BleedingChance": 0.1,
+     "Radiation": -4.8,
+     "Stamina": -0.1
+    },
+    {
+     "Имя": "Медуза",
+     "Тир": 2,
+     "images": [
+      "images/artefact/medusa.png"
+     ],
+     "BleedingChance": 0.1,
+     "Radiation": -6.8,
+     "Stamina": -0.07
+    },
+    {
+     "Имя": "Медуза",
+     "Тир": 3,
+     "images": [
+      "images/artefact/medusa.png"
+     ],
+     "BleedingChance": 0.1,
+     "Radiation": -8.0,
+     "Stamina": -0.05
+    },
+    {
+     "Имя": "Медуза",
+     "Тир": 4,
+     "images": [
+      "images/artefact/medusa.png"
+     ],
+     "Shock": 20.0,
+     "Food": -0.125,
+     "Water": -0.125,
+     "BleedingChance": 0.05,
+     "Radiation": -16.0,
+     "ProtectAnomaly": -0.03
+    }
+   ]
+  },
+  {
+   "Имя": "Ночная звезда",
+   "Варианты": [
+    {
+     "Имя": "Ночная звезда",
+     "Тир": 1,
+     "images": [
+      "images/artefact/zvezda.png"
+     ],
+     "Health": 3.0,
+     "Temperature": 90.0,
+     "BleedingChance": 0.1,
+     "Radiation": 7.0,
+     "ProtectProjectives": 0.01,
+     "AmpProtect": 0.1
+    },
+    {
+     "Имя": "Ночная звезда",
+     "Тир": 2,
+     "images": [
+      "images/artefact/zvezda.png"
+     ],
+     "Health": 4.0,
+     "Temperature": 75.0,
+     "BleedingChance": 0.1,
+     "Radiation": 6.0,
+     "ProtectProjectives": 0.02,
+     "AmpProtect": 0.2
+    },
+    {
+     "Имя": "Ночная звезда",
+     "Тир": 3,
+     "images": [
+      "images/artefact/zvezda.png"
+     ],
+     "Health": 5.0,
+     "Temperature": 70.0,
+     "BleedingChance": 0.1,
+     "Radiation": 5.0,
+     "ProtectProjectives": 0.035,
+     "AmpProtect": 0.3
+    },
+    {
+     "Имя": "Ночная звезда",
+     "Тир": 4,
+     "images": [
+      "images/artefact/zvezda.png"
+     ],
+     "Health": 8.0,
+     "Temperature": 50.0,
+     "BleedingChance": 0.05,
+     "Radiation": 3.0,
+     "ProtectAnomaly": -0.02,
+     "ProtectProjectives": 0.05,
+     "AmpProtect": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Оазис",
+   "Варианты": [
+    {
+     "Имя": "Оазис",
+     "Тир": 1,
+     "images": [
+      "images/artefact/oazis.png"
+     ],
+     "Health": 2.0,
+     "Food": 0.25,
+     "Water": 0.25,
+     "Radiation": 10.0,
+     "ProtectMelee": -0.03,
+     "ProtectAnomaly": -0.03,
+     "ProtectProjectives": -0.03,
+     "AmpFood": 0.1
+    },
+    {
+     "Имя": "Оазис",
+     "Тир": 2,
+     "images": [
+      "images/artefact/oazis.png"
+     ],
+     "Health": 3.0,
+     "Food": 0.3,
+     "Water": 0.3,
+     "Radiation": 8.0,
+     "ProtectMelee": -0.015,
+     "ProtectAnomaly": -0.08,
+     "ProtectProjectives": -0.015,
+     "AmpFood": 0.2
+    },
+    {
+     "Имя": "Оазис",
+     "Тир": 3,
+     "images": [
+      "images/artefact/oazis.png"
+     ],
+     "Health": 4.0,
+     "Food": 0.4,
+     "Water": 0.4,
+     "Radiation": 6.0,
+     "ProtectMelee": -0.02,
+     "ProtectAnomaly": -0.1,
+     "ProtectProjectives": -0.02,
+     "AmpFood": 0.3
+    },
+    {
+     "Имя": "Оазис",
+     "Тир": 4,
+     "images": [
+      "images/artefact/oazis.png"
+     ],
+     "Health": 6.0,
+     "Food": 0.6,
+     "Water": 0.6,
+     "Radiation": 4.0,
+     "ProtectMelee": -0.01,
+     "ProtectAnomaly": -0.15,
+     "ProtectProjectives": -0.01,
+     "AmpFood": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Перстень",
+   "Варианты": [
+    {
+     "Имя": "Перстень",
+     "Тир": 1,
+     "images": [
+      "images/artefact/persten.png"
+     ],
+     "Health": 2.0,
+     "Blood": 80.0,
+     "Food": -0.15,
+     "Water": -0.15,
+     "Radiation": 5.0,
+     "Stamina": -0.1,
+     "Repair": 0.0015
+    },
+    {
+     "Имя": "Перстень",
+     "Тир": 2,
+     "images": [
+      "images/artefact/persten.png"
+     ],
+     "Health": 2.5,
+     "Blood": 100.0,
+     "Food": -0.2,
+     "Water": -0.2,
+     "Radiation": 5.0,
+     "Stamina": -0.1,
+     "Repair": 0.0035
+    },
+    {
+     "Имя": "Перстень",
+     "Тир": 3,
+     "images": [
+      "images/artefact/persten.png"
+     ],
+     "Health": 3.0,
+     "Blood": 120.0,
+     "Food": -0.25,
+     "Water": -0.25,
+     "Radiation": 5.0,
+     "Stamina": -0.1,
+     "Repair": 0.006
+    },
+    {
+     "Имя": "Перстень",
+     "Тир": 4,
+     "images": [
+      "images/artefact/persten.png"
+     ],
+     "Health": 5.0,
+     "Blood": 180.0,
+     "Food": -0.3,
+     "Water": -0.3,
+     "Radiation": 3.0,
+     "Stamina": -0.05,
+     "Repair": 0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Пламя",
+   "Варианты": [
+    {
+     "Имя": "Пламя",
+     "Тир": 1,
+     "images": [
+      "images/artefact/fire.png"
+     ],
+     "Health": 2.0,
+     "Temperature": 60.0,
+     "LegBrakeChance": 0.2,
+     "Radiation": 4.0,
+     "Stamina": -0.2,
+     "ProtectAnomaly": 0.01,
+     "AmpProtect": 0.1
+    },
+    {
+     "Имя": "Пламя",
+     "Тир": 2,
+     "images": [
+      "images/artefact/fire.png"
+     ],
+     "Health": 3.0,
+     "Temperature": 50.0,
+     "LegBrakeChance": 0.15,
+     "Radiation": 4.0,
+     "Stamina": -0.15,
+     "ProtectAnomaly": 0.015,
+     "AmpProtect": 0.2
+    },
+    {
+     "Имя": "Пламя",
+     "Тир": 3,
+     "images": [
+      "images/artefact/fire.png"
+     ],
+     "Health": 4.0,
+     "Temperature": 45.0,
+     "LegBrakeChance": 0.05,
+     "Radiation": 4.0,
+     "Stamina": -0.1,
+     "ProtectAnomaly": 0.02,
+     "AmpProtect": 0.3
+    },
+    {
+     "Имя": "Пламя",
+     "Тир": 4,
+     "images": [
+      "images/artefact/fire.png"
+     ],
+     "Health": 6.0,
+     "Temperature": 30.0,
+     "LegBrakeChance": 0.05,
+     "Radiation": 2.5,
+     "Stamina": -0.05,
+     "ProtectAnomaly": 0.04,
+     "AmpProtect": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Пузырь",
+   "Варианты": [
+    {
+     "Имя": "Пузырь",
+     "Тир": 1,
+     "images": [
+      "images/artefact/pyzir.png"
+     ],
+     "Food": -0.5,
+     "Water": -0.5,
+     "Radiation": -3.6,
+     "DodgeChance": 0.02
+    },
+    {
+     "Имя": "Пузырь",
+     "Тир": 2,
+     "images": [
+      "images/artefact/pyzir.png"
+     ],
+     "Food": -0.4,
+     "Water": -0.4,
+     "Radiation": -5.0,
+     "DodgeChance": 0.03
+    },
+    {
+     "Имя": "Пузырь",
+     "Тир": 3,
+     "images": [
+      "images/artefact/pyzir.png"
+     ],
+     "Food": -0.25,
+     "Water": -0.25,
+     "Radiation": -7.0,
+     "DodgeChance": 0.04
+    },
+    {
+     "Имя": "Пузырь",
+     "Тир": 4,
+     "images": [
+      "images/artefact/pyzir.png"
+     ],
+     "Food": -0.3,
+     "Water": -0.3,
+     "Temperature": -25.0,
+     "Radiation": -13.0,
+     "DodgeChance": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Серафим",
+   "Варианты": [
+    {
+     "Имя": "Серафим",
+     "Тир": 1,
+     "images": [
+      "images/artefact/serafim.png"
+     ],
+     "Health": 2.0,
+     "Food": -0.2,
+     "BleedingChance": 0.2,
+     "Radiation": 4.0
+    },
+    {
+     "Имя": "Серафим",
+     "Тир": 2,
+     "images": [
+      "images/artefact/serafim.png"
+     ],
+     "Health": 2.5,
+     "Food": -0.2,
+     "BleedingChance": 0.15,
+     "Radiation": 3.0
+    },
+    {
+     "Имя": "Серафим",
+     "Тир": 3,
+     "images": [
+      "images/artefact/serafim.png"
+     ],
+     "Health": 3.3,
+     "Food": -0.225,
+     "BleedingChance": 0.1,
+     "Radiation": 3.0
+    },
+    {
+     "Имя": "Серафим",
+     "Тир": 4,
+     "images": [
+      "images/artefact/serafim.png"
+     ],
+     "Health": 6.0,
+     "Food": -0.125,
+     "BleedingChance": 0.05,
+     "Radiation": 1.5,
+     "ProtectAnomaly": -0.01,
+     "ProtectProjectives": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Снежинка",
+   "Варианты": [
+    {
+     "Имя": "Снежинка",
+     "Тир": 1,
+     "images": [
+      "images/artefact/snejinka.png"
+     ],
+     "Health": -0.5,
+     "Blood": -50.0,
+     "Food": 0.25,
+     "Water": 0.25,
+     "Temperature": -70.0,
+     "Radiation": 4.0,
+     "ProtectMelee": 0.05
+    },
+    {
+     "Имя": "Снежинка",
+     "Тир": 2,
+     "images": [
+      "images/artefact/snejinka.png"
+     ],
+     "Health": -0.4,
+     "Blood": -40.0,
+     "Food": 0.33,
+     "Water": 0.33,
+     "Temperature": -75.0,
+     "Radiation": 4.0,
+     "ProtectMelee": 0.05
+    },
+    {
+     "Имя": "Снежинка",
+     "Тир": 3,
+     "images": [
+      "images/artefact/snejinka.png"
+     ],
+     "Health": -0.2,
+     "Blood": -25.0,
+     "Food": 0.4,
+     "Water": 0.4,
+     "Temperature": -70.0,
+     "Radiation": 4.0,
+     "ProtectMelee": 0.06
+    },
+    {
+     "Имя": "Снежинка",
+     "Тир": 4,
+     "images": [
+      "images/artefact/snejinka.png"
+     ],
+     "Health": -0.1,
+     "Blood": -15.0,
+     "Food": 0.75,
+     "Water": 0.75,
+     "Temperature": -50.0,
+     "Radiation": 2.5,
+     "ProtectMelee": 0.12
+    }
+   ]
+  },
+  {
+   "Имя": "Фантом",
+   "Варианты": [
+    {
+     "Имя": "Фантом",
+     "Тир": 1,
+     "images": [
+      "images/artefact/fantom.png"
+     ],
+     "Health": -1.0,
+     "Shock": 10.0,
+     "Radiation": 3.5,
+     "JumpMod": 2.0,
+     "DodgeChance": 0.02
+    },
+    {
+     "Имя": "Фантом",
+     "Тир": 2,
+     "images": [
+      "images/artefact/fantom.png"
+     ],
+     "Health": -0.5,
+     "Shock": 15.0,
+     "Radiation": 4.0,
+     "JumpMod": 2.5,
+     "DodgeChance": 0.03
+    },
+    {
+     "Имя": "Фантом",
+     "Тир": 3,
+     "images": [
+      "images/artefact/fantom.png"
+     ],
+     "Health": -0.3,
+     "Shock": 25.0,
+     "Radiation": 4.5,
+     "JumpMod": 3.0,
+     "DodgeChance": 0.04
+    },
+    {
+     "Имя": "Фантом",
+     "Тир": 4,
+     "images": [
+      "images/artefact/fantom.png"
+     ],
+     "Health": -0.1,
+     "Shock": 50.0,
+     "Radiation": 2.5,
+     "ProtectProjectives": -0.04,
+     "JumpMod": 5.0,
+     "DodgeChance": 0.05
+    }
+   ]
+  },
+  {
+   "Имя": "Фонтан",
+   "Варианты": [
+    {
+     "Имя": "Фонтан",
+     "Тир": 1,
+     "images": [
+      "images/artefact/fontan.png"
+     ],
+     "Blood": -10.0,
+     "Water": 0.4,
+     "Temperature": -30.0,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.01,
+     "AmpFood": 0.1
+    },
+    {
+     "Имя": "Фонтан",
+     "Тир": 2,
+     "images": [
+      "images/artefact/fontan.png"
+     ],
+     "Blood": -7.5,
+     "Water": 0.5,
+     "Temperature": -30.0,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.015,
+     "AmpFood": 0.2
+    },
+    {
+     "Имя": "Фонтан",
+     "Тир": 3,
+     "images": [
+      "images/artefact/fontan.png"
+     ],
+     "Blood": -5.0,
+     "Water": 0.7,
+     "Temperature": -30.0,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.02,
+     "AmpFood": 0.3
+    },
+    {
+     "Имя": "Фонтан",
+     "Тир": 4,
+     "images": [
+      "images/artefact/fontan.png"
+     ],
+     "Blood": -10.0,
+     "Water": 1.0,
+     "Temperature": -40.0,
+     "Radiation": 1.0,
+     "ProtectMelee": -0.01,
+     "ProtectProjectives": -0.01,
+     "AmpFood": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Челюсть",
+   "Варианты": [
+    {
+     "Имя": "Челюсть",
+     "Тир": 1,
+     "images": [
+      "images/artefact/celust.png"
+     ],
+     "Health": 2.5,
+     "LegBrakeChance": 0.8,
+     "Radiation": 4.0,
+     "Stamina": 0.1,
+     "ProtectAnomaly": -0.02,
+     "Repair": 0.0015
+    },
+    {
+     "Имя": "Челюсть",
+     "Тир": 2,
+     "images": [
+      "images/artefact/celust.png"
+     ],
+     "Health": 3.0,
+     "LegBrakeChance": 0.6,
+     "Radiation": 3.5,
+     "Stamina": 0.2,
+     "ProtectAnomaly": -0.025,
+     "Repair": 0.0035
+    },
+    {
+     "Имя": "Челюсть",
+     "Тир": 3,
+     "images": [
+      "images/artefact/celust.png"
+     ],
+     "Health": 4.0,
+     "LegBrakeChance": 0.45,
+     "Radiation": 3.0,
+     "Stamina": 0.3,
+     "ProtectAnomaly": -0.04,
+     "Repair": 0.006
+    },
+    {
+     "Имя": "Челюсть",
+     "Тир": 4,
+     "images": [
+      "images/artefact/celust.png"
+     ],
+     "Health": 6.0,
+     "Food": -0.25,
+     "Water": 0.25,
+     "LegBrakeChance": 0.3,
+     "Radiation": 2.0,
+     "Stamina": 0.5,
+     "ProtectAnomaly": -0.02,
+     "Repair": 0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Череп скряги",
+   "Варианты": [
+    {
+     "Имя": "Череп скряги",
+     "Тир": 1,
+     "images": [
+      "images/artefact/scraga.png"
+     ],
+     "Health": -2.4,
+     "Shock": 40.0,
+     "BleedingChance": 0.1,
+     "LegHealChance": 0.3,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.01
+    },
+    {
+     "Имя": "Череп скряги",
+     "Тир": 2,
+     "images": [
+      "images/artefact/scraga.png"
+     ],
+     "Health": -2.0,
+     "Shock": 60.0,
+     "BleedingChance": 0.05,
+     "LegHealChance": 0.4,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.015
+    },
+    {
+     "Имя": "Череп скряги",
+     "Тир": 3,
+     "images": [
+      "images/artefact/scraga.png"
+     ],
+     "Health": -1.0,
+     "Shock": 75.0,
+     "BleedingChance": 0.03,
+     "LegHealChance": 0.5,
+     "Radiation": 2.0,
+     "ProtectMelee": -0.02
+    },
+    {
+     "Имя": "Череп скряги",
+     "Тир": 4,
+     "images": [
+      "images/artefact/scraga.png"
+     ],
+     "Health": -0.5,
+     "Shock": 150.0,
+     "RemoveBleedingChance": 0.1,
+     "LegHealChance": 0.9,
+     "Radiation": 1.0,
+     "Stamina": -0.03,
+     "ProtectMelee": -0.01
+    }
+   ]
+  },
+  {
+   "Имя": "Шар",
+   "Варианты": [
+    {
+     "Имя": "Шар",
+     "Тир": 1,
+     "images": [
+      "images/artefact/firerball.png"
+     ],
+     "Health": -2.5,
+     "Blood": -30.0,
+     "Temperature": 80.0,
+     "LegHealChance": 0.2,
+     "Radiation": 2.0,
+     "AmpProtect": 0.1
+    },
+    {
+     "Имя": "Шар",
+     "Тир": 2,
+     "images": [
+      "images/artefact/firerball.png"
+     ],
+     "Health": -1.5,
+     "Blood": -20.0,
+     "Temperature": 60.0,
+     "LegHealChance": 0.4,
+     "Radiation": 3.0,
+     "AmpProtect": 0.2
+    },
+    {
+     "Имя": "Шар",
+     "Тир": 3,
+     "images": [
+      "images/artefact/firerball.png"
+     ],
+     "Health": -1.0,
+     "Blood": -15.0,
+     "Temperature": 50.0,
+     "LegHealChance": 0.5,
+     "Radiation": 3.0,
+     "AmpProtect": 0.3
+    },
+    {
+     "Имя": "Шар",
+     "Тир": 4,
+     "images": [
+      "images/artefact/firerball.png"
+     ],
+     "Health": -0.5,
+     "Blood": -10.0,
+     "Temperature": 45.0,
+     "LegHealChance": 0.8,
+     "Radiation": 2.0,
+     "ProtectMelee": 0.04,
+     "AmpProtect": 0.45
+    }
+   ]
+  },
+  {
+   "Имя": "Штурвал",
+   "Варианты": [
+    {
+     "Имя": "Штурвал",
+     "Тир": 1,
+     "images": [
+      "images/artefact/shturval.png"
+     ],
+     "Shock": -40.0,
+     "BleedingChance": 0.1,
+     "Radiation": 5.0,
+     "Stamina": 0.2,
+     "Amplify": 0.05
+    },
+    {
+     "Имя": "Штурвал",
+     "Тир": 2,
+     "images": [
+      "images/artefact/shturval.png"
+     ],
+     "Shock": -35.0,
+     "BleedingChance": 0.15,
+     "Radiation": 4.5,
+     "Stamina": 0.3,
+     "Amplify": 0.1
+    },
+    {
+     "Имя": "Штурвал",
+     "Тир": 3,
+     "images": [
+      "images/artefact/shturval.png"
+     ],
+     "Shock": -27.0,
+     "BleedingChance": 0.1,
+     "Radiation": 4.0,
+     "Stamina": 0.45,
+     "Amplify": 0.15
+    },
+    {
+     "Имя": "Штурвал",
+     "Тир": 4,
+     "images": [
+      "images/artefact/shturval.png"
+     ],
+     "Shock": -13.0,
+     "BleedingChance": 0.03,
+     "Radiation": 2.5,
+     "Stamina": 0.8,
+     "Amplify": 0.25
+    }
+   ]
+  }
+ ]
+}
