@@ -26,7 +26,7 @@
     <div id="garland"></div>
 
     <header>
-        <h1>Калькулятор Артефактов (новые правила, тест)</h1>
+        <h1>Калькулятор Артефактов (новые правила)</h1>
     </header>
 
     <!-- меню -->
@@ -59,7 +59,7 @@
                 <div class="artifact-column build-col">
                     <h3>Ваша сборка</h3>
                     <div class="outlined-box auto-panel">
-                        <div class="auto-title">Подбор под слоты (новые правила, ещё не на сервере)</div>
+                        <div class="auto-title">Подбор под слоты</div>
                         <div class="auto-row">
                             <label>Слотов <input type="number" id="auto-slots" class="input-calc auto-num" value="10" min="1" max="60"></label>
                             <label>Режим <select id="auto-mode" class="select-calc">
@@ -88,7 +88,7 @@
                             <button id="auto-more" class="btn-calc" disabled>Ещё вариант</button>
                         </div>
                         <div id="auto-note" class="auto-note"></div>
-                        <div class="auto-hint">Рабочая сборка: радиация не копится, здоровье и кровь не уходят, шанса пореза, перелома и кашля нет, температура от −20 до +40. Новые правила: привыкания нет, второй и следующие одинаковые арты дают 60% своих плюсов (минусы полностью), арты-помощники усиливают остальных, себя не усиливают. Защита не выше 95%, уклонение не выше 25%.</div>
+                        <div class="auto-hint">Рабочая сборка: радиация не копится, здоровье и кровь не уходят, шанса пореза, перелома и кашля нет. Температуры у артефактов больше нет. Здоровье и кровь идут плавно, в итогах показано сколько за 30 с. Новые правила: привыкания нет, второй и следующие одинаковые арты дают 60% своих плюсов (минусы полностью), арты-помощники усиливают остальных, себя не усиливают. Защита не выше 95%, уклонение не выше 25%. Иммунитеты: лечение порезов или переломов от 350% — они не накладываются, стойкость от 350 — шок не проходит, выносливость от 350% — бесконечная.</div>
                     </div>
 
                     <p id="artifact-count-display">Артефактов в сборке: 0</p>
@@ -146,7 +146,7 @@
     <!-- Компоненты js -->
     <script src="js/components/components.js"></script>
     <!-- Основные js -->
-    <script src="js/artifact_calc_new.js?v=20261215b"></script>
+    <script src="js/artifact_calc_new.js?v=20261216a"></script>
     <script src="js/artifact_calc_kit.js?v=20261208"></script>
     <script src="js/artifact_calc_auto_new.js?v=20261215b"></script>
 </body>

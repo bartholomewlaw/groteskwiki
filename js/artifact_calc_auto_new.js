@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const minus = minusList(res.st.T);
     const works = res.hv === 0;
     let html = '<div class="auto-verdict ' + (works ? "ok" : "bad") + '">' + (works
-      ? "Сборка рабочая: радиация не копится, здоровье и кровь не уходят, порезов, переломов и кашля нет, температура в норме."
+      ? "Сборка рабочая: радиация не копится, здоровье и кровь не уходят, порезов, переломов и кашля нет."
       : "Рабочую сборку из выбранных тиров собрать не удалось, это лучшее, что нашлось.") + "</div>";
     html += '<div class="auto-minus">' + (minus.length ? "Минусы в сумме: " + minus.join(", ") : "Минусов в сумме нет.") + "</div>";
     if (res.st.maxCopies > s.maxCopies) html += '<div class="auto-hint">Повторов пришлось разрешить до ' + res.st.maxCopies + ": разных артефактов меньше, чем слотов.</div>";

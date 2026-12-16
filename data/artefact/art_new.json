@@ -8,7 +8,11 @@
   "DupFactor": 0.6,
   "StabilizeCap": 0.6,
   "AmplifyCap": 0.4,
-  "FocusAmpCap": 0.6
+  "FocusAmpCap": 0.6,
+  "ImmuneBleed": 3.5,
+  "ImmuneLegs": 3.5,
+  "ImmuneShock": 350.0,
+  "ImmuneStamina": 3.5
  },
  "arts": [
   {
@@ -86,7 +90,6 @@
       "images/artefact/batar.png"
      ],
      "Shock": -50.0,
-     "Temperature": -50.0,
      "Radiation": 5.0,
      "Stamina": 0.3,
      "ProtectAnomaly": -0.02
@@ -98,7 +101,6 @@
       "images/artefact/batar.png"
      ],
      "Shock": -30.0,
-     "Temperature": -50.0,
      "Radiation": 4.5,
      "Stamina": 0.45,
      "ProtectAnomaly": -0.02
@@ -110,7 +112,6 @@
       "images/artefact/batar.png"
      ],
      "Shock": -15.0,
-     "Temperature": -50.0,
      "Radiation": 4.0,
      "Stamina": 0.6,
      "ProtectAnomaly": -0.02
@@ -122,7 +123,6 @@
       "images/artefact/batar.png"
      ],
      "Shock": -5.0,
-     "Temperature": -70.0,
      "Radiation": 2.0,
      "Stamina": 1.0,
      "ProtectAnomaly": -0.02
@@ -169,7 +169,6 @@
       "images/artefact/vspiska.png"
      ],
      "Shock": -9.0,
-     "Temperature": -50.0,
      "Radiation": 1.5,
      "Stamina": 0.9
     }
@@ -270,7 +269,6 @@
       "images/artefact/generator.png"
      ],
      "Shock": -5.0,
-     "Temperature": -40.0,
      "Radiation": 1.0,
      "Stamina": 0.6,
      "ProtectAnomaly": -0.02,
@@ -432,7 +430,6 @@
      "images": [
       "images/artefact/gravi.png"
      ],
-     "Temperature": 30.0,
      "LegBrakeChance": 0.1,
      "Radiation": 2.0,
      "Stamina": 0.4,
@@ -681,7 +678,6 @@
      ],
      "Health": 2.0,
      "Blood": -100.0,
-     "Temperature": 54.0,
      "BleedingChance": 0.05,
      "Radiation": 2.0,
      "Stamina": 0.1,
@@ -740,7 +736,6 @@
       "images/artefact/kompas.png"
      ],
      "Health": -1.0,
-     "Temperature": 60.0,
      "Radiation": 4.0,
      "ProtectAnomaly": 0.03,
      "Stabilize": 0.1
@@ -752,7 +747,6 @@
       "images/artefact/kompas.png"
      ],
      "Health": -0.6,
-     "Temperature": 50.0,
      "Radiation": 4.0,
      "ProtectAnomaly": 0.04,
      "Stabilize": 0.2
@@ -764,7 +758,6 @@
       "images/artefact/kompas.png"
      ],
      "Health": -0.4,
-     "Temperature": 40.0,
      "Radiation": 3.5,
      "ProtectAnomaly": 0.05,
      "Stabilize": 0.3
@@ -779,7 +772,6 @@
      "Shock": -15.0,
      "Food": 0.15,
      "Water": 0.15,
-     "Temperature": 30.0,
      "Radiation": 4.5,
      "ProtectAnomaly": 0.1,
      "Stabilize": 0.45
@@ -795,7 +787,6 @@
      "images": [
       "images/artefact/kristall.png"
      ],
-     "Temperature": 50.0,
      "Radiation": -9.0,
      "ProtectMelee": -0.02,
      "ProtectAnomaly": -0.02,
@@ -807,7 +798,6 @@
      "images": [
       "images/artefact/kristall.png"
      ],
-     "Temperature": 50.0,
      "Radiation": -10.0,
      "ProtectMelee": -0.02,
      "ProtectAnomaly": -0.02,
@@ -819,7 +809,6 @@
      "images": [
       "images/artefact/kristall.png"
      ],
-     "Temperature": 50.0,
      "Radiation": -13.0,
      "ProtectMelee": -0.01,
      "ProtectAnomaly": -0.01,
@@ -831,7 +820,6 @@
      "images": [
       "images/artefact/kristall.png"
      ],
-     "Temperature": 40.0,
      "Radiation": -25.0,
      "ProtectMelee": -0.01,
      "ProtectAnomaly": -0.01,
@@ -1273,7 +1261,6 @@
       "images/artefact/zvezda.png"
      ],
      "Health": 3.0,
-     "Temperature": 90.0,
      "BleedingChance": 0.1,
      "Radiation": 7.0,
      "ProtectProjectives": 0.01,
@@ -1286,7 +1273,6 @@
       "images/artefact/zvezda.png"
      ],
      "Health": 4.0,
-     "Temperature": 75.0,
      "BleedingChance": 0.1,
      "Radiation": 6.0,
      "ProtectProjectives": 0.02,
@@ -1299,7 +1285,6 @@
       "images/artefact/zvezda.png"
      ],
      "Health": 5.0,
-     "Temperature": 70.0,
      "BleedingChance": 0.1,
      "Radiation": 5.0,
      "ProtectProjectives": 0.035,
@@ -1312,7 +1297,6 @@
       "images/artefact/zvezda.png"
      ],
      "Health": 8.0,
-     "Temperature": 50.0,
      "BleedingChance": 0.05,
      "Radiation": 3.0,
      "ProtectAnomaly": -0.02,
@@ -1457,7 +1441,6 @@
       "images/artefact/fire.png"
      ],
      "Health": 2.0,
-     "Temperature": 60.0,
      "LegBrakeChance": 0.2,
      "Radiation": 4.0,
      "Stamina": -0.2,
@@ -1471,7 +1454,6 @@
       "images/artefact/fire.png"
      ],
      "Health": 3.0,
-     "Temperature": 50.0,
      "LegBrakeChance": 0.15,
      "Radiation": 4.0,
      "Stamina": -0.15,
@@ -1485,7 +1467,6 @@
       "images/artefact/fire.png"
      ],
      "Health": 4.0,
-     "Temperature": 45.0,
      "LegBrakeChance": 0.05,
      "Radiation": 4.0,
      "Stamina": -0.1,
@@ -1499,7 +1480,6 @@
       "images/artefact/fire.png"
      ],
      "Health": 6.0,
-     "Temperature": 30.0,
      "LegBrakeChance": 0.05,
      "Radiation": 2.5,
      "Stamina": -0.05,
@@ -1552,7 +1532,6 @@
      ],
      "Food": -0.3,
      "Water": -0.3,
-     "Temperature": -25.0,
      "Radiation": -13.0,
      "DodgeChance": 0.05
     }
@@ -1622,7 +1601,6 @@
      "Blood": -50.0,
      "Food": 0.25,
      "Water": 0.25,
-     "Temperature": -70.0,
      "Radiation": 4.0,
      "ProtectMelee": 0.05
     },
@@ -1636,7 +1614,6 @@
      "Blood": -40.0,
      "Food": 0.33,
      "Water": 0.33,
-     "Temperature": -75.0,
      "Radiation": 4.0,
      "ProtectMelee": 0.05
     },
@@ -1650,7 +1627,6 @@
      "Blood": -25.0,
      "Food": 0.4,
      "Water": 0.4,
-     "Temperature": -70.0,
      "Radiation": 4.0,
      "ProtectMelee": 0.06
     },
@@ -1664,7 +1640,6 @@
      "Blood": -15.0,
      "Food": 0.75,
      "Water": 0.75,
-     "Temperature": -50.0,
      "Radiation": 2.5,
      "ProtectMelee": 0.12
     }
@@ -1735,7 +1710,6 @@
      ],
      "Blood": -10.0,
      "Water": 0.4,
-     "Temperature": -30.0,
      "Radiation": 2.0,
      "ProtectMelee": -0.01,
      "AmpFood": 0.1
@@ -1748,7 +1722,6 @@
      ],
      "Blood": -7.5,
      "Water": 0.5,
-     "Temperature": -30.0,
      "Radiation": 2.0,
      "ProtectMelee": -0.015,
      "AmpFood": 0.2
@@ -1761,7 +1734,6 @@
      ],
      "Blood": -5.0,
      "Water": 0.7,
-     "Temperature": -30.0,
      "Radiation": 2.0,
      "ProtectMelee": -0.02,
      "AmpFood": 0.3
@@ -1774,7 +1746,6 @@
      ],
      "Blood": -10.0,
      "Water": 1.0,
-     "Temperature": -40.0,
      "Radiation": 1.0,
      "ProtectMelee": -0.01,
      "ProtectProjectives": -0.01,
@@ -1910,7 +1881,6 @@
      ],
      "Health": -2.5,
      "Blood": -30.0,
-     "Temperature": 80.0,
      "LegHealChance": 0.2,
      "Radiation": 2.0,
      "AmpProtect": 0.1
@@ -1923,7 +1893,6 @@
      ],
      "Health": -1.5,
      "Blood": -20.0,
-     "Temperature": 60.0,
      "LegHealChance": 0.4,
      "Radiation": 3.0,
      "AmpProtect": 0.2
@@ -1936,7 +1905,6 @@
      ],
      "Health": -1.0,
      "Blood": -15.0,
-     "Temperature": 50.0,
      "LegHealChance": 0.5,
      "Radiation": 3.0,
      "AmpProtect": 0.3
@@ -1949,7 +1917,6 @@
      ],
      "Health": -0.5,
      "Blood": -10.0,
-     "Temperature": 45.0,
      "LegHealChance": 0.8,
      "Radiation": 2.0,
      "ProtectMelee": 0.04,

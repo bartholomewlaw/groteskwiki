@@ -721,7 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
         line(gp, T.ProtectAnomaly, 100, '%', 'Защита от аномалий', 'Защита от аномалий', { cap: 95 });
         line(gp, T.DodgeChance, 100, '%', 'Уклонение от мутантов', 'Уклонение от мутантов', { cap: Math.round(CFG.DodgeCap * 100) });
         line(gp, T.Shock, 1, '', 'Стойкость', 'Стойкость');
-        const gl = group(`Здоровье (раз в ${tick} с)`);
+        const gl = group(`Здоровье (плавно, сумма за ${tick} с)`);
         line(gl, T.Health, 1, '', 'Здоровье', 'Здоровье');
         line(gl, T.Blood, 1, '', 'Кровь', 'Кровь');
         line(gl, T.RemoveBleedingChance, 100, '%', 'Лечение порезов', 'Лечение порезов');
@@ -740,6 +740,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Math.abs(temp) >= 0.005) row(go, `<span>Температура</span><span>${temp > 0 ? '+' : ''}${fmt(temp)}</span>`, temp >= -20 && temp <= 40 ? '' : 'negative');
         if ((T.AuraHealth || 0) > 0) row(go, `<span>Лечение группы рядом (${fmt(CFG.AuraRadius)} м, не себя)</span><span>+${fmt(T.AuraHealth)} здоровья, +${fmt(T.AuraHealth * CFG.AuraBloodMul)} крови</span>`, 'positive');
         if ((T.Repair || 0) > 0) row(go, `<span>Самопочинка вещи раз в ${fmt(CFG.RepairEvery)} с</span><span>+${fmt(T.Repair * 100)}%</span>`, 'positive');
+        const gi = group('Иммунитет (пока бонус держится)');
+        const imm = (v, lim, text, need) => {
+            if (!lim) return;
+            if (v >= lim - 0.0001) row(gi, `<span>${text}</span><span>есть</span>`, 'positive');
+            else if (v > 0) row(gi, `<span>${text}</span><span>${need}</span>`, '');
+        };
+        imm(T.RemoveBleedingChance || 0, CFG.ImmuneBleed, 'Порезы не накладываются', `лечение порезов ${fmt((T.RemoveBleedingChance || 0) * 100)} из ${fmt(CFG.ImmuneBleed * 100)}%`);
+        imm(T.LegHealChance || 0, CFG.ImmuneLegs, 'Переломы не накладываются', `лечение переломов ${fmt((T.LegHealChance || 0) * 100)} из ${fmt(CFG.ImmuneLegs * 100)}%`);
+        imm(T.Shock || 0, CFG.ImmuneShock, 'Шок не проходит, не вырубает', `стойкость ${fmt(T.Shock || 0)} из ${fmt(CFG.ImmuneShock)}`);
+        imm(T.Stamina || 0, CFG.ImmuneStamina, 'Бесконечная выносливость', `выносливость ${fmt((T.Stamina || 0) * 100)} из ${fmt(CFG.ImmuneStamina * 100)}%`);
         const gb = group('Сборка (уже учтено выше)');
         if (R.stab > 0) row(gb, `<span>Минусы артефактов слабее</span><span>-${fmt(R.stab * 100)}%</span>`, 'positive');
         if (R.amp > 0) row(gb, `<span>Плюсы артефактов сильнее</span><span>+${fmt(R.amp * 100)}%</span>`, 'positive');
@@ -747,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (R.al > 0) row(gb, `<span>Здоровье, кровь, лечение сильнее</span><span>+${fmt(R.al * 100)}%</span>`, 'positive');
         if (R.af > 0) row(gb, `<span>Еда и вода сильнее</span><span>+${fmt(R.af * 100)}%</span>`, 'positive');
         if (R.dups > 0) row(gb, `<span>Повторов (каждый даёт ${fmt(CFG.DupFactor * 100)}% плюсов)</span><span>${R.dups}</span>`, 'negative');
-        [gp, gl, gf, go, gb].forEach(d => { if (d.children.length > 1) statsPanel.appendChild(d); });
+        [gp, gl, gf, go, gi, gb].forEach(d => { if (d.children.length > 1) statsPanel.appendChild(d); });
         syncHash();
     }
 
